@@ -1,7 +1,22 @@
 @model IEnumerable<TP1.Models.Movie>
 
-<h2>Test Vue Index</h2>
-@foreach(var item in Model)
-{
-    <h3>@item.Name</h3>
-}
+<h2 style="text-align:center;">Liste des Films</h2>
+<table style="margin:0 auto; border-collapse:collapse; width:60%;">
+    <thead>
+        <tr style="background:#f0f0f0;">
+            <th style="padding:8px; border:1px solid #ccc;">ID</th>
+            <th style="padding:8px; border:1px solid #ccc;">Nom</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td style="padding:8px; border:1px solid #ccc;">@item.Id</td>
+                <td style="padding:8px; border:1px solid #ccc;">
+                    <a asp-action="CustomerDetails" asp-route-id="@item.Id">@item.Name</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

@@ -2,7 +2,7 @@ using Microsoft.AspNetCore.Mvc;
 using TP1.Models;
 
 namespace TP1.Controllers;
-
+[Route("Movie")]
 public class MovieController : Controller
 {
     private static readonly List<Customer> customers = new()
@@ -12,6 +12,7 @@ public class MovieController : Controller
         new Customer { Id = 3, Name = "Sonia Marzouki" }
     };
 
+    [HttpGet("")]
     public IActionResult Index()
     {
         List<Movie> movies =
@@ -22,7 +23,10 @@ public class MovieController : Controller
         ];
         return View(movies);
     }
-
+    [HttpGet("Edit/{id:int}")]
     public IActionResult Edit(int id) => Content("Test Id " + id);
+    [Route("released/{year:int:length(4)}/{month:int:range(1,12)}")]
+    public IActionResult ByRelease(int year, int month)
+        => Content($"Films sortis en {month}/{year}");
 
 }
